@@ -1,0 +1,26 @@
+{{define "scan_row"}}
+<div id="scan-{{.Scan.ID}}" class="scan-row" data-scan-id="{{.Scan.ID}}" data-scan-status="{{.Scan.Status}}" 
+     style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-md); border-bottom: 1px solid var(--border-subtle);">
+    <div>
+        <strong>{{.Scan.TargetURL}}</strong>
+        <br>
+        <span class="text-small text-muted">Started: {{.Scan.CreatedAt.Format "Jan 02, 2006 15:04"}}</span>
+    </div>
+    
+    <div>
+        {{if eq .Scan.Status "pending"}}
+            <span class="badge badge-info">Pending</span>
+        {{else if eq .Scan.Status "running"}}
+            <span class="badge badge-info">Running ({{.Scan.Progress}}%)</span>
+            <div class="progress" style="width: 100px; margin-top: var(--spacing-xs);">
+                <div class="progress-bar" style="width: {{.Scan.Progress}}%"></div>
+            </div>
+        {{else if eq .Scan.Status "completed"}}
+            <span class="badge badge-success">Completed</span>
+            <a href="/report/{{.Scan.ID}}" class="btn-secondary btn-sm" style="margin-left: var(--spacing-sm);">View Report</a>
+        {{else if eq .Scan.Status "failed"}}
+            <span class="badge badge-error">Failed</span>
+        {{end}}
+    </div>
+</div>
+{{end}}
